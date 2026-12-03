@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+    <link>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Блог о путешествиях | Главная</title>
+    <!-- Подключаем внешний файл стилей -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -12,9 +15,10 @@
         <h1>Вокруг Света</h1>
         <nav>
             <ul>
-                <li><a href="#home">Главная1</a></li>
+                <li><a href="#home">Главная</a></li>
                 <li><a href="#articles">Статьи</a></li>
-                <li><a href="#about">Обо мне</a></li>
+                <li><button class="theme-btn" id="themeBtn"> 
+        Темная тема</button></li>
             </ul>
         </nav>
     </header>
@@ -24,33 +28,17 @@
 
         <!-- Крупный логический раздел: Список статей -->
         <section id="articles">
-            <h2>Новые публикации</h2>
-
-            <!-- Независимый, самодостаточный блок: Статья 1 -->
-            <article>
-                <header>
-                    <h3>Магия Горного Алтая</h3>
-                    <p>Опубликовано: <time datetime="2026-09-15">15 сентября 2026</time></p>
-                </header>
-                <p>В этой статье я расскажу о нашем недельном походе к подножию Белухи. Мы прошли более 50 километров...</p>
-                <footer>
-                    <p>Теги: #алтай #поход #путешествия</p>
-                </footer>
-            </article>
-
-            <!-- Независимый, самодостаточный блок: Статья 2 -->
-            <article>
-                <header>
-                    <h3>Выходные в Калининграде</h3>
-                    <p>Опубликовано: <time datetime="2026-09-10">10 сентября 2026</time></p>
-                </header>
-                <p>Калининград встретил нас европейской архитектурой и запахом моря. Балтийская коса — обязательное место к посещению...</p>
-                <footer>
-                    <p>Теги: #калининград #балтика #архитектура</p>
-                </footer>
-            </article>
-
+            <h2>Публикации</h2>
+            <!-- Поле живого поиска -->
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Введите название статьи для поиска...">
+            </div>
+            
+                <!-- В этот пустой контейнер JavaScript будет вставлять наши статьи -->
+            <div id="postsContainer"></div>
         </section>
+
+
 
         <!-- Боковая панель (Дополнительный контент, косвенно связанный с основным) -->
         <aside id="about">
@@ -68,5 +56,6 @@
         <p><a href="#privacy">Политика конфиденциальности</a></p>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
