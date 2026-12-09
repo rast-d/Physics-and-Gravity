@@ -1,0 +1,317 @@
+/* 1. Глобальный сброс и включение border-box */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Теперь отступы сжимаются внутрь и не раздувают блоки */
+}
+
+/* 2. Общие стили для всей страницы */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Современный шрифт без засечек */
+    line-height: 1.6;             /* Комфортный межстрочный интервал для чтения */
+    background-color: #b4b4ca;    /* Мягкий светло-серый фон страницы */
+    color: #353434;               /* Темно-серый цвет текста вместо едкого черного */
+}
+
+/* 3. Стили для шапки сайта */
+header {
+    background-color: #2c3e50;
+    color: #ffffff;
+    padding: 20px 40px;
+    
+    /* Превращаем шапку во флекс-контейнер */
+    display: flex;
+    justify-content: space-between; /* Название уйдет влево, меню — вправо */
+    align-items: center;         /* Выравнивает их строго по центру по вертикали */
+}
+
+header h1 {
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+}
+/* Главное меню */
+nav ul {
+    list-style: none;
+    
+    /* Меню тоже становится флекс-контейнером */
+    display: flex; 
+    gap: 25px; /* Автоматический зазор между пунктами меню */
+}
+
+nav ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease; /* Плавная анимация смены цвета */
+}
+
+nav ul li a:hover {
+    color: #1abc9c; /* Бирюзовый цвет при наведении курсора */
+}
+
+
+/* 4. Основной контейнер содержимого */
+main {
+    max-width: 1150px; /* Немного увеличим ширину, так как теперь у нас будет 2 колонки */
+    margin: 40px auto;
+    padding: 0 20px;
+    
+    /* ВКЛЮЧАЕМ FLEXBOX */
+    display: flex;     /* Делает блок main флекс-контейнером */
+    gap: 30px;         /* Создает автоматический удобный зазор в 30px между колонками */
+    align-items: flex-start; /* Сайдбар не растягивается, а сжимается под свой контент */
+}
+
+/* Основная колонка со статьями */
+main section {
+    flex: 7; /* Занимает 7 частей из 10 (или примерно 70% ширины) */
+}
+
+/* Раздел со статьями */
+section h2 {
+    font-size: 1.8rem;
+    color: #2c3e50;
+    margin-bottom: 25px;          /* Отступ от заголовка секции до первой статьи */
+}
+
+/* Карточка отдельной статьи */
+article {
+    background-color: #ffffff;    /* Чистый белый фон карточки */
+    padding: 25px;                /* Щедрый внутренний отступ для создания "воздуха" вокруг текста */
+    margin-bottom: 35px;          /* Расстояние между соседними карточками статей */
+    border-radius: 8px;           /* Мягкое скругление углов карточки */
+    border: 1px solid #e2e8f0;    /* Тонкая, едва заметная серая рамка */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* Легкая тЕНЬ для эффекта объема */
+}
+
+/* Шапка внутри статьи (заголовок и дата) */
+article header h3 {
+    font-size: 1.5rem;
+    color: #2c3e50;
+    margin-bottom: 8px;
+}
+
+article header p {
+    font-size: 0.9rem;
+    color: #7f8c8d;               /* Светло-серый цвет для даты */
+    margin-bottom: 15px;
+}
+
+/* Текст статьи */
+article p {
+    color: #555555;               /* Чуть более мягкий цвет для основного чтения */
+    margin-bottom: 20px;          /* Отступ до подвала статьи */
+}
+
+/* Подвал внутри статьи (теги) */
+article footer {
+    border-top: 1px dashed #e2e8f0; /* Пунктирная линия, отделяющая теги */
+    padding-top: 15px;            /* Отступ сверху от линии до тегов */
+    font-size: 0.9rem;
+    color: #1abc9c;               /* Бирюзовый цвет для тегов */
+    font-weight: bold;
+}
+
+/* --- ПРАВАЯ КОЛОНКА: БОКОВАЯ ПАНЕЛЬ (SIDEBAR) --- */
+main aside {
+    flex: 3; /* Занимает 30% от общей ширины контейнера */
+    background-color: #eef2f3;
+    padding: 25px;
+    border-radius: 8px;
+    border-left: 6px solid #2c3e50; /* Акцентная линия слева */
+}
+
+aside h3 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+aside h3:not(:first-child) {
+    margin-top: 25px; /* Отступ перед вторым заголовком в сайдбаре */
+}
+
+aside p {
+    font-size: 0.95rem;
+    color: #4a5568;
+}
+
+.article-text.short {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    line-clamp: 1; /* Ограничиваем текст всего одной строкой */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Глобальный подвал всего сайта */
+body > footer {
+    background-color: #34495e;    /* Чуть более светлый оттенок темно-синего, чем у шапки */
+    color: #ffffff;
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;             /* Большой отступ от контента до самого низа */
+    font-size: 0.9rem;
+}
+
+body > footer p {
+    margin-bottom: 5px;
+}
+
+body > footer a {
+    color: #1abc9c;
+    text-decoration: none;
+    margin-left: 10px;
+}
+
+body > footer a:hover {
+    text-decoration: underline;   /* Возвращаем подчеркивание только при наведении */
+}
+/* =============================================================
+   5. АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ (Экраны до 768px)
+   =============================================================*/
+@media (max-width: 768px) {
+
+    /* Шапка: элементы встают друг под друга по центру */
+    header {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+        gap: 15px;
+    }
+
+    /* Главное меню в шапке: центрируем и уменьшаем зазор */
+    nav ul {
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap; /* Если ссылок станет много, они перенесутся на новую строку */
+    }
+
+    /* Основной контейнер: превращаем колонки в вертикальный ряд */
+    main {
+        flex-direction: column; /* Сайдбар уходит под статьи */
+        gap: 20px;
+        margin: 20px auto;
+        padding: 0 10px;
+    }
+
+    /* Карточки статей и сайдбар занимают всю доступную ширину */
+    main section, 
+    main aside {
+        flex: none;
+        width: 100%;
+    }
+
+    /* Немного уменьшаем внутренние отступы в карточках для мобильных */
+    article {
+        padding: 20px;
+    }
+}
+
+/* --- СТИЛИ ДЛЯ ТЕМНОЙ ТЕМЫ --- */
+body.dark-theme {
+ background-color: #1a1a2e; /* Темный фон страницы */
+ color: #e2e8f0; /* Светлый текст */
+}
+body.dark-theme header {
+ background-color: #161625; /* Еще более темная шапка
+*/
+}
+body.dark-theme article {
+ background-color: #22223b; /* Темные карточки статей
+*/
+ border-color: #4a4e69;
+ box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+body.dark-theme article header h3,
+body.dark-theme section h2,
+body.dark-theme aside h3 {
+ color: #ffffff; /* Белые заголовки в
+темной теме */
+}
+body.dark-theme aside {
+ background-color: #4a4e69; /* Серый фон сайдбара в
+темной теме */
+ border-left-color: #1abc9c;
+}
+/* Стили для самой кнопки */
+.theme-btn {
+ background-color: #1abc9c;
+ color: white;
+ border: none;
+ padding: 5px 12px;
+ border-radius: 4px;
+ cursor: pointer;
+ font-weight: bold;
+ font-family: inherit;
+ transition: background 0.3s ease;
+}
+.theme-btn:hover {
+ background-color: #16a085;
+}
+
+.search-container { margin-bottom: 25px; }
+#searchInput {
+ width: 100%;
+ padding: 12px 15px;
+ font-size: 1rem;
+ border: 1px solid #e2e8f0;
+ border-radius: 6px;
+ outline: none;
+}
+body.dark-theme #searchInput {
+ background-color: #22223b;
+ color: white;
+ border-color: #4a4e69;
+}
+
+.article-form {
+ background-color: #ffffff;
+ padding: 25px;
+ border-radius: 8px;
+ border: 1px solid #e2e8f0;
+ margin-bottom: 35px;
+ box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+body.dark-theme .article-form {
+ background-color: #22223b;
+ border-color: #4a4e69;
+}
+.form-group {
+ margin-bottom: 15px;
+}
+.form-group label {
+ display: block;
+ font-weight: 600;
+ margin-bottom: 5px;
+ font-size: 0.95rem;
+}
+.form-group input, .form-group textarea {
+ width: 100%;
+ padding: 10px;
+ border: 1px solid #cbd5e1;
+ border-radius: 6px;
+ font-family: inherit;
+ font-size: 1rem;
+}
+body.dark-theme .form-group input, body.dark-theme .form-group textarea {
+ background-color: #1a1a2e;
+ color: white;
+ border-color: #4a4e69;
+}
+.submit-btn {
+ background-color: #2c3e50;
+ color: white;
+ border: none;
+ padding: 10px 20px;
+ border-radius: 6px;
+ font-weight: bold;
+ cursor: pointer;
+ font-size: 1rem;
+ width: 100%;
+ transition: background 0.2s;
+}
+.submit-btn:hover { background-color: #34495e; }
+body.dark-theme .submit-btn { background-color:
+#1abc9c; }
+body.dark-theme .submit-btn:hover { background-color:
+#16a085; }

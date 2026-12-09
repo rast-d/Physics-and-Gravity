@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Блог о путешествиях | Главная</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="home">
+        <h1>Вокруг Света</h1>
+        <nav>
+            <ul>
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#articles">Статьи</a></li>
+                <li><button type="button" class="theme-btn" id="themeBtn">🌙 Темная тема</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Основное содержимое страницы (только одно на странице) -->
+    <main>
+
+        <!-- Крупный логический раздел: Список статей -->
+        <section id="articles">
+            <h2>Публикации</h2>
+            <!-- Форма добавления новой статьи -->
+            <form id="addArticleForm" class="article-form">
+                <h3>Добавить новую публикацию</h3>
+                <div class="form-group">
+                    <label for="postTitle">Заголовок статьи:</label>
+                    <input type="text" id="postTitle" required placeholder="Например: Поездка на Байкал">
+                </div>
+                <div class="form-group">
+                    <label for="postText">Текст статьи:</label>
+                    <textarea id="postText" rows="4" required placeholder="Опишите ваши приключения..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="postTags">Теги (через пробел):</label>
+                    <input type="text" id="postTags" placeholder="Например: #байкал #сибирь">
+                </div>
+                <button type="submit" class="submit-btn">Опубликовать статью</button>
+            </form>
+            <!-- Поле живого поиска -->
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Введите название статьи для поиска...">
+            </div>
+            
+                <!-- В этот пустой контейнер JavaScript будет вставлять наши статьи -->
+            <div id="postsContainer"></div>
+        </section>
+
+
+
+        <!-- Боковая панель (Дополнительный контент, косвенно связанный с основным) -->
+        <aside id="about">
+            <h3>Об авторе</h3>
+            <p>Меня зовут Алекс. Я посетил 30 стран и делюсь здесь своим опытом бюджетных поездок.</p>
+            <h3>Подписка</h3>
+            <p>Следите за мной в Telegram и YouTube.</p>
+        </aside>
+
+    </main>
+
+    <!-- Подвал сайта (Юридическая информация, копирайт) -->
+    <footer>
+        <p>&copy; 2026 Вокруг Света. Все права защищены.</p>
+        <p><a href="#privacy">Политика конфиденциальности</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
