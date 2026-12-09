@@ -29,6 +29,23 @@
         <!-- Крупный логический раздел: Список статей -->
         <section id="articles">
             <h2>Публикации</h2>
+            <!-- Форма добавления новой статьи -->
+            <form id="addArticleForm" class="article-form">
+                <h3>Добавить новую публикацию</h3>
+                <div class="form-group">
+                    <label for="postTitle">Заголовок статьи:</label>
+                    <input type="text" id="postTitle" required placeholder="Например: Поездка на Байкал">
+                </div>
+                <div class="form-group">
+                    <label for="postText">Текст статьи:</label>
+                    <textarea id="postText" rows="4" required placeholder="Опишите ваши приключения..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="postTags">Теги (через пробел):</label>
+                    <input type="text" id="postTags" placeholder="Например: #байкал #сибирь">
+                </div>
+                <button type="submit" class="submit-btn">Опубликовать статью</button>
+            </form>
             <!-- Поле живого поиска -->
             <div class="search-container">
                 <input type="text" id="searchInput" placeholder="Введите название статьи для поиска...">
