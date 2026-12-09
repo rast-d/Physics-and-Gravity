@@ -22,8 +22,8 @@ function renderArticles(articlesArray) {
       <p class="article-text short">${article.text}</p>
       <button class="readmore-btn" type="button">Читать далее</button>
       <footer>
-        <span>${article.tags}</span>
-        <button class="likebtn" type="button">❤️ <span class="likecount">0</span></button>
+         <span>${article.tags}</span>
+        <button class="likebtn" type="button" data-id="${article.id}">❤️ <span class="likecount">${article.likes || 0}</span></button>
       </footer>
     `;
 
@@ -65,30 +65,35 @@ if (searchInput) {
 const themeButton = document.getElementById('themeBtn');
 if (themeButton) {
   themeButton.addEventListener('click', function() {
-    document.body.classList.toggle('dark-theme');
-    if (document.body.classList.contains('dark-theme')) {
-      themeButton.textContent = '☀ Светлая тема';
-    } else {
+    document.body.classList.toggle('light-theme');
+    if (document.body.classList.contains('light-theme')) {
       themeButton.textContent = '🌙 Темная тема';
+    } else {
+      themeButton.textContent = '☀ Светлая тема';
     }
   });
 }
 
-// Делегирование кликов для кнопок лайков и «Читать далее» (работает и для новых статей!)
-postsContainer.addEventListener('click', function(event) {
-  // Если нажали на кнопку лайка или на сердечко/счётчик внутри неё
+postsContainer.addEventListener('click', async function(event) {
   const likeBtn = event.target.closest('.likebtn');
   if (likeBtn) {
+    const postId = likeBtn.dataset.id;
     const countSpan = likeBtn.querySelector('.likecount');
     let currentLikes = parseInt(countSpan.textContent);
     currentLikes++;
     countSpan.textContent = currentLikes;
     likeBtn.style.backgroundColor = '#e74c3c';
     likeBtn.style.color = 'white';
+
+    // Сохраняем лайк в SQLite на сервере
+    if (postId) {
+      await fetch(`/api/posts/${postId}/like`, { method: 'PATCH' });
+      const articleObj = allArticles.find(a => a.id == postId);
+      if (articleObj) articleObj.likes = currentLikes;
+    }
     return;
   }
 
-  // Если нажали на кнопку «Читать далее» / «Свернуть»
   const readMoreBtn = event.target.closest('.readmore-btn');
   if (readMoreBtn) {
     const textBlock = readMoreBtn.previousElementSibling;
@@ -108,7 +113,7 @@ addForm.addEventListener('submit', async function(event) {
 
   const titleValue = postTitleInput.value.trim();
   const textValue = postTextInput.value.trim();
-  const tagsValue = postTagsInput.value.trim() || '#путешествия';
+  const tagsValue = postTagsInput.value.trim() || '#гравитация';
 
   if (titleValue.length < 5 || textValue.length < 10) {
     alert('Пожалуйста, заполните заголовок (от 5 симв.) и текст (от 10 симв.)!');
