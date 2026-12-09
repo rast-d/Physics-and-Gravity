@@ -1,0 +1,308 @@
+/* 1. Глобальный сброс и включение border-box */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Теперь отступы сжимаются внутрь и не раздувают блоки */
+}
+
+/* 2. Общие стили для всей страницы */
+body {
+     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #0d1117;
+    /* Звездное небо через CSS */
+    background-image: 
+        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+        radial-gradient(rgba(88,166,255,.4), rgba(255,255,255,.1) 2px, transparent 3px);
+    background-size: 550px 550px, 350px 350px, 250px 250px;
+    background-position: 0 0, 40px 60px, 130px 270px;
+    color: #c9d1d9;
+}
+
+/* 3. Стили для шапки сайта */
+header {
+    background-color: #161b22;
+    color: #ffffff;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #30363d;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+}
+/* Главное меню */
+nav ul {
+    list-style: none;
+    /* Меню тоже становится флекс-контейнером */
+    display: flex; 
+    align-items: center;
+    gap: 25px; /* Автоматический зазор между пунктами меню */
+}
+
+nav ul li a {
+    color: #58a6ff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease; /* Плавная анимация смены цвета */
+}
+
+nav ul li a:hover {
+    color: #ffffff; /* цвет при наведении курсора */
+}
+
+
+/* 4. Основной контейнер содержимого */
+main {
+    max-width: 1150px; /* Немного увеличим ширину, так как теперь у нас будет 2 колонки */
+    margin: 40px auto;
+    padding: 0 20px;
+    
+    /* ВКЛЮЧАЕМ FLEXBOX */
+    display: flex;     /* Делает блок main флекс-контейнером */
+    gap: 30px;         /* Создает автоматический удобный зазор в 30px между колонками */
+    align-items: flex-start; /* Сайдбар не растягивается, а сжимается под свой контент */
+}
+
+/* Основная колонка со статьями */
+main section {
+    flex: 7; /* Занимает 7 частей из 10 (или примерно 70% ширины) */
+}
+
+/* Раздел со статьями */
+section h2 {
+    font-size: 1.8rem;
+    color:#ffffff;
+    margin-bottom: 25px;         /* Отступ от заголовка секции до первой статьи */
+    border-bottom: 1px solid #30363d;
+    padding-bottom: 10px;
+}
+
+/* Карточка отдельной статьи */
+article {
+    background-color: #161b22;    /* Чистый белый фон карточки */
+    padding: 25px;                /* Щедрый внутренний отступ для создания "воздуха" вокруг текста */
+    margin-bottom: 30px;          /* Расстояние между соседними карточками статей */
+    border-radius: 8px;           /* Мягкое скругление углов карточки */
+    border: 1px solid #30363d;    /* Тонкая, едва заметная серая рамка */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); /* Легкая тЕНЬ для эффекта объема */
+}
+
+article header {
+    background: transparent;
+    border: none;
+    padding: 0;
+    display: block;
+}
+
+/* Шапка внутри статьи (заголовок и дата) */
+article header h3 {
+    font-size: 1.5rem;
+    color: #e6edf3;
+    margin-bottom: 8px;
+}
+
+article header p {
+    font-size: 0.9rem;
+    color: #8b949e;               /* Светло-серый цвет для даты */
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+/* Текст статьи */
+article p {
+    color: #c9d1d9;               /* Чуть более мягкий цвет для основного чтения */
+    margin-bottom: 15px;          /* Отступ до подвала статьи */
+}
+
+/* Подвал внутри статьи (теги) */
+article footer {
+    background: transparent;
+    border: none;
+    border-top: 1px dashed #30363d;
+    padding: 15px 0 0 0;
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #58a6ff;
+    font-weight: bold;
+}
+
+/* --- ПРАВАЯ КОЛОНКА: БОКОВАЯ ПАНЕЛЬ (SIDEBAR) --- */
+main aside {
+    flex: 3;
+    background-color: #161b22;
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid #30363d;
+    border-left: 5px solid #58a6ff;
+}
+
+aside h3 {
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+aside h3:not(:first-child) {
+    margin-top: 25px; /* Отступ перед вторым заголовком в сайдбаре */
+}
+
+aside p {
+    font-size: 0.95rem;
+    color: #8b949e;
+    margin-bottom: 10px;
+}
+
+.article-text.short {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2; /* Ограничиваем текст всего одной строкой */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Кнопки внутри статей */
+.readmore-btn, .likebtn {
+    background-color: #21262d;
+    color: #c9d1d9;
+    border: 1px solid #30363d;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: 0.2s;
+}
+
+.readmore-btn:hover, .likebtn:hover {
+    border-color: #58a6ff;
+    color: #ffffff;
+}
+
+/* Форма и поиск */
+.search-container { margin-bottom: 25px; }
+
+#searchInput, .form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 1rem;
+    background-color: #0d1117;
+    color: #ffffff;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    outline: none;
+    font-family: inherit;
+}
+
+#searchInput:focus, .form-group input:focus, .form-group textarea:focus {
+    border-color: #58a6ff;
+}
+
+.article-form {
+    background-color: #161b22;
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid #30363d;
+    margin-bottom: 30px;
+}
+
+.article-form h3 {
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.form-group { margin-bottom: 15px; }
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 0.95rem;
+}
+
+.submit-btn, .theme-btn {
+    background-color: #238636;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+}
+
+.submit-btn { width: 100%; font-size: 1rem; }
+.submit-btn:hover, .theme-btn:hover { background-color: #2ea043; }
+
+/* Глобальный подвал всего сайта */
+body > footer {
+    background-color: #161b22;
+    color: #8b949e;
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;
+    border-top: 2px solid #30363d;
+    font-size: 0.9rem;
+}
+
+body > footer a { color: #58a6ff; text-decoration: none; }
+
+/* СВЕТЛАЯ ТЕМА */
+body.light-theme {
+    background-color: #f0f4f8;
+    background-image: none;
+    color: #2c3e50;
+}
+body.light-theme header, body.light-theme > footer {
+    background-color: #2c3e50;
+    color: #ffffff;
+}
+body.light-theme article, body.light-theme .article-form, body.light-theme main aside {
+    background-color: #ffffff;
+    border-color: #d0d7de;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+body.light-theme section h2, body.light-theme article header h3, body.light-theme aside h3, body.light-theme .article-form h3 {
+    color: #1f2328;
+}
+body.light-theme article p, body.light-theme aside p {
+    color: #424a53;
+}
+
+body.light-theme #searchInput, 
+body.light-theme .form-group input, 
+body.light-theme .form-group textarea {
+    background-color: #ffffff;
+    color: #1f2328;
+    border-color: #d0d7de;
+}
+
+body.light-theme article header {
+    background-color: transparent;
+    color: inherit;
+}
+
+.logo-block .subtitle {
+    color: #58a6ff;
+    font-size: 0.95rem;
+    margin-top: 2px;
+}
+body.light-theme .logo-block .subtitle {
+    color: #1abc9c;
+}
+
+/* =============================================================
+   5. АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ (Экраны до 768px)
+   =============================================================*/
+@media (max-width: 768px) {
+    header { flex-direction: column; text-align: center; gap: 15px; }
+    nav ul { flex-wrap: wrap; justify-content: center; gap: 15px; }
+    main { flex-direction: column; }
+    main section, main aside { flex: none; width: 100%; }
+}

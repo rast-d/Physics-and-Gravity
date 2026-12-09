@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сила притяжения — Гравитация: от яблока до черных дыр</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="home">
+       <div class="logo-block">
+            <h1>🌌 Сила притяжения</h1>
+            <p class="subtitle">Гравитация: от яблока до черных дыр</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#articles">Статьи</a></li>
+                <li><a href="#about">Об авторе</a></li>
+                <li><button type="button" class="theme-btn" id="themeBtn">☀ Светлая тема</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Основное содержимое страницы (только одно на странице) -->
+    <main>
+        <!-- Крупный логический раздел: Список статей -->
+        <section id="articles">
+            <h2>Всемирное тяготение</h2>
+            <!-- Форма добавления новой статьи -->
+            <form id="addArticleForm" class="article-form">
+                <h3>Добавить новую статью</h3>
+                <div class="form-group">
+                    <label for="postTitle">Заголовок статьи:</label>
+                    <input type="text" id="postTitle" required placeholder="Например: Гравитационное линзирование">
+                </div>
+                <div class="form-group">
+                    <label for="postText">Текст статьи:</label>
+                    <textarea id="postText" rows="4" required placeholder="Опишите физическое явление..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="postTags">Теги (через пробел):</label>
+                     <input type="text" id="postTags" placeholder="Например: #гравитация #космос #физика">
+                </div>
+                <button type="submit" class="submit-btn">Опубликовать статью</button>
+            </form>
+            <!-- Поле живого поиска -->
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Поиск по статьям, законам и тегам...">
+            </div>
+            
+                <!-- В этот пустой контейнер JavaScript будет вставлять наши статьи -->
+            <div id="postsContainer"></div>
+        </section>
+
+
+
+        <!-- Боковая панель (Дополнительный контент, косвенно связанный с основным) -->
+        <aside id="about">
+            <h3>Об авторе</h3>
+            <p>Привет! Меня зовут Даша, я студентка 4 курса МПГУ. В этом блоге я собираю интересные факты о том, как работает гравитация во Вселенной.</p>
+            <h3>Шпаргалка физика</h3>
+            <p>Закон всемирного тяготения:<br><strong>F = G · (m₁ · m₂) / r²</strong></p>
+            <p>Ускорение свободного падения:<br>Земля: <strong>g ≈ 9.81 м/с²</strong><br>Луна: <strong>g ≈ 1.62 м/с²</strong></p>
+        </aside>
+
+    </main>
+
+    <!-- Подвал сайта (Юридическая информация, копирайт) -->
+    <footer>
+        <p>&copy; 2026 Сила притяжения — Гравитация: от яблока до черных дыр.</p>
+        <p><a href="#home">Наверх</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
