@@ -1,11 +1,12 @@
 // Имитация базы данных статей
-const initialArticles = [
+let initialArticles =
+JSON.parse(localStorage.getItem('myBlogPosts')) || [
  {
  id: 1,
  title: "Магия Горного Алтая",
  date: "15 сентября 2026",
  isoDate: "2026-09-15",
- text: "В этой статье я расскажу о нашем недельном походе к подножию Белухи. Мы прошли более 50 километров по красивейшим местам...",
+ text: "В этой статье я расскажу о нашем недельном походе к подножию Белухи. Мы прошли более 50 километров...",
  tags: "#алтай #поход #путешествия"
  },
  {
@@ -13,7 +14,7 @@ const initialArticles = [
  title: "Выходные в Калининграде",
  date: "10 сентября 2026",
  isoDate: "2026-09-10",
- text: "Калининград встретил нас европейской архитектурой и запахом моря. Балтийская коса — обязательное место к посещению...",
+ text: "Калининград встретил нас европейской архитектурой и запахом моря...",
  tags: "#калининград #балтика"
  },
  {
@@ -149,3 +150,53 @@ readMoreButtons.forEach(function(btn) {
  }
  });
 });
+
+// 1. Находим форму и её элементы
+const addForm =
+document.getElementById('addArticleForm');
+const postTitleInput =
+document.getElementById('postTitle');
+const postTextInput =
+document.getElementById('postText');
+const postTagsInput =
+document.getElementById('postTags');
+// 2. Слушаем событие отправки формы (submit)
+addForm.addEventListener('submit', function(event) {
+event.preventDefault();
+ // 3. Собираем данные из полей ввода
+ const titleValue = postTitleInput.value.trim();
+ const textValue = postTextInput.value.trim();
+ // Если теги не введены, ставим дефолтный тег
+ const tagsValue = postTagsInput.value.trim() || "#путешествия";
+ // Формируем красивую дату для новой статьи (сегодняшний день)
+ const today = new Date();
+ const formattedDate = today.toLocaleDateString('ruRU', { day: 'numeric', month: 'long', year: 'numeric' });
+ const isoDate = today.toISOString().split('T')[0]; // Формат YYYY-MM-DD для тега <time>
+ if (titleValue.length < 5) {
+ alert('Ошибка: Заголовок статьи должен быть не короче 5 символов!');
+ return; // Останавливает выполнение функции, статья не добавится
+}
+if (textValue.length < 20) {
+ alert('Ошибка: Описание слишком короткое. Расскажите подробнее (минимум 20 символов)!');
+ return;
+};
+ // 4. Создаем новый объект статьи
+ const newArticle = {
+ id: initialArticles.length + 1, // Генерируем новый ID
+ title: titleValue,
+ date: formattedDate,
+ isoDate: isoDate,
+ text: textValue,
+ tags: tagsValue
+ };
+ // 5. ДОБАВЛЯЕМ СТАТЬЮ В НАШУ "БАЗУ ДАННЫХ" (в начало массива)
+ initialArticles.unshift(newArticle);
+ // Запись обновленного массива в память браузера (в виде строки JSON)
+localStorage.setItem('myBlogPosts',
+JSON.stringify(initialArticles));
+ // 6. ОБНОВЛЯЕМ ИНТЕРФЕЙС (перерисовываем список статей)
+ renderArticles(initialArticles);
+ // 7. Очищаем поля формы для следующей записи
+ addForm.reset();
+});
+
